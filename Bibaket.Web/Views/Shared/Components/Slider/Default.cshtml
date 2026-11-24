@@ -6,8 +6,9 @@
     <div class="swiper-wrapper">
         @foreach (var item in Model)
         {
+            string url = item.Url != null ? $"/SlideShow/{item.Id}" : "";
             <div class="swiper-slide main-swiper-slide">
-                <a href="@item.Url" target="_@((item.IBlank)?"_blank":"")"
+                <a href="@url" target="_@((item.IBlank)?"_blank":"")"
                    style="background-image: url(/Slides/@item.ImageName);">
                     <img src="/Slides/@item.ImageName" alt="@item.Title">
                 </a>
