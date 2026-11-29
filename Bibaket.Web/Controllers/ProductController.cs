@@ -32,6 +32,15 @@ namespace Bibaket.Web.Controllers
             var encodedSlug = UrlEncoder.Encoded(slug);
             return RedirectPermanent($"/Product/{slug}");
         }
+        public IActionResult AddComment(int id)
+        {
+            var product=_productService.GetProductForProductPage(id);
+            if(product == null)
+            {
+                return NotFound();
+            }
+            return View();
+        }
     
     }
 }

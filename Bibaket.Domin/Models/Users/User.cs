@@ -1,4 +1,5 @@
-﻿using Bibaket.Domain.Models.Roles;
+﻿using Bibaket.Domain.Models.Products;
+using Bibaket.Domain.Models.Roles;
 using Bibaket.Domin.Models.Common;
 using System;
 using System.Collections.Generic;
@@ -29,7 +30,7 @@ namespace Bibaket.Domin.Models.Users
         #region Realtions
         public ICollection<UserAddress>? Address { get; set; }
         public ICollection<UserInRoles>? UserInRole { get; set; }
-
+        public ICollection<ProductComment>? ProductComments { get; set; }
         #endregion
     }
 }

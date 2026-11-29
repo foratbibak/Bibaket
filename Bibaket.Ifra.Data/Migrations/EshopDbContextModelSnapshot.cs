@@ -254,6 +254,51 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.ProductComment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeleteDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDelete")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(700)
+                        .HasColumnType("nvarchar(700)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("UpdateDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ProductComments");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.ProductFeature", b =>
                 {
                     b.Property<int>("Id")
@@ -695,6 +740,25 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.ProductComment", b =>
+                {
+                    b.HasOne("Bibaket.Domain.Models.Products.Product", "Product")
+                        .WithMany("ProductComments")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bibaket.Domin.Models.Users.User", "User")
+                        .WithMany("ProductComments")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.ProductFeature", b =>
                 {
                     b.HasOne("Bibaket.Domain.Models.Products.Product", "Product")
@@ -790,6 +854,8 @@ namespace Bibaket.Ifra.Data.Migrations
                 {
                     b.Navigation("ProductColors");
 
+                    b.Navigation("ProductComments");
+
                     b.Navigation("ProductFeatures");
 
                     b.Navigation("ProductGalleries");
@@ -807,6 +873,8 @@ namespace Bibaket.Ifra.Data.Migrations
             modelBuilder.Entity("Bibaket.Domin.Models.Users.User", b =>
                 {
                     b.Navigation("Address");
+
+                    b.Navigation("ProductComments");
 
                     b.Navigation("UserInRole");
                 });
