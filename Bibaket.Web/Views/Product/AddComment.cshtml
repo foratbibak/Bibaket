@@ -1,15 +1,19 @@
-﻿@{
+﻿@using Bibaket.Domain.Models.Products
+@using Bibaket.Domain.ViewModels.Products
+@model CreateCommentViewModel
+@{
     ViewBag.Title = "درج نظر";
-
+    Product product = ViewBag.Product as Product;
 }
 <div class="container">
     <!-- start of breadcrumb -->
     <nav class="mb-5" aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">خانه</a></li>
-            <li class="breadcrumb-item"><a href="#">کالای دیجیتال</a></li>
-            <li class="breadcrumb-item"><a href="#">موبایل</a></li>
-            <li class="breadcrumb-item"><a href="#">گوشی موبایل</a></li>
+            <li class="breadcrumb-item"><a href="">خانه</a></li>
+            <li class="breadcrumb-item"><a href="/Category/@product.Category?.Parent?.Parent?.Slug">@product.Category?.Parent?.Parent?.Title</a></li>
+            <li class="breadcrumb-item"><a href="/Category/@product.Category.Parent?.Slug">@product.Category.Parent?.Title</a></li>
+            <li class="breadcrumb-item"><a href="/Category/@product.Category.Slug">@product.Category.Title</a></li>
+
         </ol>
     </nav>
     <!-- end of breadcrumb -->
@@ -22,7 +26,7 @@
                     <div class="product-gallery">
                         <div class="gallery-img-container">
                             <div class="gallery-img">
-                                <img src="./theme-assets/images/gallery/main.jpg" alt="">
+                                <img src="/ProductImages/@product.ImageName" alt="@product.Title">
                             </div>
                         </div>
                     </div>
@@ -31,11 +35,12 @@
                 <div class="col-lg-8 mb-4">
                     <!-- start of product-detail -->
                     <h2 class="product-title">
-                        گوشی موبایل اپل مدل iPhone 13 A2634 دو سیم کارت ظرفیت 128
-                        گیگابایت و رم 4 گیگابایت
+                        @product.Title
                     </h2>
                     <div class="product-en mb-3">
-                        <span>Apple iPhone 13 A2634 Dual SIM 128GB And 4GB RAM Mobile Phone</span>
+                        <span>
+                            @Html.Raw(product.ShortDescription)
+                        </span>
                     </div>
                     <!-- start of comments-product-attributes -->
                     <div class="comments-product-attributes px-3">
@@ -90,19 +95,20 @@
             </div>
             <div class="row">
                 <div class="col-md-5 mb-md-0 mb-4">
-                    <form action="#" class="add-comment-product">
+                    <form action="AddComment" method="post" class="add-comment-product">
                         <!-- start of form-element -->
+                        <input type="hidden" asp-for="ProductId" />
                         <div class="form-element-row mb-3">
                             <label class="label">عنوان نظر شما</label>
-                            <input type="text" class="form-control" placeholder="عنوان نظر خود را بنویسید..">
+                            <input type="text" asp-for="Title" class="form-control" placeholder="عنوان نظر خود را بنویسید..">
                         </div>
                         <!-- end of form-element -->
                         <!-- start of form-element -->
-                        <div class="form-element-row mb-3">
+                        @* <div class="form-element-row mb-3">
                             <label class="label">نقاط قوت</label>
                             <div class="add-point-container" id="advantages">
                                 <div class="add-point-field">
-                                    <input type="text" class="form-control" id="advantage-input" autocomplete="off">
+                                    <input type="text" asp-for="Text" class="form-control" id="advantage-input" autocomplete="off">
                                     <button type="button" class="btn btn-primary btn-add-point js-icon-form-add" style="display: none;"><i class="ri-add-line"></i></button>
                                 </div>
                                 <div class="comment-dynamic-labels js-advantages-list"></div>
@@ -119,16 +125,16 @@
                                 </div>
                                 <div class="comment-dynamic-labels js-disadvantages-list"></div>
                             </div>
-                        </div>
+                        </div> *@
                         <!-- end of form-element -->
                         <!-- start of form-element -->
                         <div class="form-element-row mb-3">
                             <label class="label">متن نظر شما (اجباری)</label>
-                            <textarea rows="5" class="form-control" placeholder="متن نظر خود را بنویسید.."></textarea>
+                            <textarea rows="5" asp-for="Text" class="form-control" placeholder="متن نظر خود را بنویسید.."></textarea>
                         </div>
                         <!-- end of form-element -->
                         <div class="text-end mb-3">
-                            <button class="btn btn-primary">ثبت نظر <i class="ri-send-plane-fill ms-2"></i></button>
+                            <input type="submit" class="btn btn-primary" value="ثبت نظر" />
                         </div>
                     </form>
                     <div class="d-flex align-items-center justify-content-between flex-wrap">

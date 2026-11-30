@@ -1,15 +1,22 @@
 ﻿using Bibaket.Application.EnCoders;
 using Bibaket.Application.Services.Interfaces;
+using Bibaket.Domain.Models.Products;
+using Bibaket.Domain.ViewModels.Products;
+using Bibaket.Ifra.Data.Context;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Bibaket.Web.Controllers
 {
     public class ProductController : Controller
     {
         IProductService _productService;
-        public ProductController(IProductService productService)
+        private readonly EshopDbContext _context;
+
+        public ProductController(IProductService productService,EshopDbContext context)
         {
             _productService = productService;
+            this._context = context;
         }
         public async Task<PartialViewResult> ShortDescProduct(int id)
         {
@@ -20,7 +27,7 @@ namespace Bibaket.Web.Controllers
         [Route("Product/{slug}")]
         public async Task<IActionResult> ShowProduct(string slug)
         {
-            var product=await _productService.GetProductBySlug(slug);
+            var product = await _productService.GetProductBySlug(slug);
             return View(product);
         }
 
@@ -32,15 +39,46 @@ namespace Bibaket.Web.Controllers
             var encodedSlug = UrlEncoder.Encoded(slug);
             return RedirectPermanent($"/Product/{slug}");
         }
-        public IActionResult AddComment(int id)
+        [Route("AddComment/{id}")]
+        public async Task<IActionResult> AddComment(int id)
         {
-            var product=_productService.GetProductForProductPage(id);
-            if(product == null)
+            var product = await _productService.GetProductForProductPage(id);
+            if (product == null)
             {
                 return NotFound();
             }
-            return View();
+            ViewBag.Product = product;
+            return View(new CreateCommentViewModel()
+            {
+                ProductId = product.Id,
+            });
         }
-    
+        [HttpPost]
+        [Route("AddComment/{id}")]
+        public async Task<IActionResult> AddComment(CreateCommentViewModel createComment)
+        {
+            if (!ModelState.IsValid)
+            {
+                var product = await _productService.GetProductForProductPage(createComment.ProductId);
+                ViewBag.Product = product;
+                return View();
+            }
+            int currentUserId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value.ToString());
+            ProductComment productComment=new ProductComment()
+            {
+                CreatDate=DateTime.Now,
+                IsDelete=false,
+                ProductId=createComment.ProductId,
+                Title = createComment.Title,
+                Text = createComment.Text,
+                UserId=currentUserId
+
+                
+            };
+            _context.Add(productComment);
+            _context.SaveChanges();
+            return RedirectToAction("ShortLinkRedirect", new {id=createComment.ProductId});
+
+        }
     }
 }
