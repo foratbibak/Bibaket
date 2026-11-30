@@ -71,9 +71,9 @@ namespace Bibaket.Web.Controllers
                 ProductId=createComment.ProductId,
                 Title = createComment.Title,
                 Text = createComment.Text,
-                //UserId=currentUserId
+                UserId= currentUserId
 
-                
+
             };
             _context.Add(productComment);
             _context.SaveChanges();
