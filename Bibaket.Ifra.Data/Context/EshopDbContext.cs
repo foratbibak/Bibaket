@@ -47,6 +47,7 @@ namespace Bibaket.Ifra.Data.Context
         public DbSet<ProductTag> ProductTags { get; set; }
 
         public DbSet<ProductComment> ProductComments { get; set; }
+        public DbSet<Comment_Evaluation> Comment_Evaluations{ get; set; }
         #endregion
 
         #region Slider

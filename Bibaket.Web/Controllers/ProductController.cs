@@ -57,6 +57,7 @@ namespace Bibaket.Web.Controllers
         [Route("AddComment/{id}")]
         public async Task<IActionResult> AddComment(CreateCommentViewModel createComment)
         {
+            var data=Request.Body;
             if (!ModelState.IsValid)
             {
                 var product = await _productService.GetProductForProductPage(createComment.ProductId);
@@ -76,6 +77,34 @@ namespace Bibaket.Web.Controllers
 
             };
             _context.Add(productComment);
+            _context.SaveChanges();
+
+            string advantages = Request.Form["comment[advantages][]"];
+            string disadvantages = Request.Form["comment[disadvantages][]"];
+            if (!string.IsNullOrEmpty(advantages))
+            {
+                foreach (var item in advantages.Split(','))
+                {
+                    _context.Comment_Evaluations.Add(new Comment_Evaluation()
+                    {
+                        CommentId=productComment.Id,
+                        Value=item,
+                        Weakness=false,
+                    });
+                }
+            }
+            if (!string.IsNullOrEmpty(disadvantages))
+            {
+                foreach (var item in disadvantages.Split(','))
+                {
+                    _context.Comment_Evaluations.Add(new Comment_Evaluation()
+                    {
+                        CommentId = productComment.Id,
+                        Value = item,
+                        Weakness = true,
+                    });
+                }
+            }
             _context.SaveChanges();
             return RedirectToAction("ShortLinkRedirect", new {id=createComment.ProductId});
 

@@ -194,6 +194,31 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.ToTable("RolePermissionMappings");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Evaluation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CommentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Weakness")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommentId");
+
+                    b.ToTable("Comment_Evaluations");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -729,6 +754,17 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Evaluation", b =>
+                {
+                    b.HasOne("Bibaket.Domain.Models.Products.ProductComment", "ProductComment")
+                        .WithMany("Comment_Evaluations")
+                        .HasForeignKey("CommentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ProductComment");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.Product", b =>
                 {
                     b.HasOne("Bibaket.Domain.Models.Categories.Category", "Category")
@@ -861,6 +897,11 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.Navigation("ProductGalleries");
 
                     b.Navigation("productTags");
+                });
+
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.ProductComment", b =>
+                {
+                    b.Navigation("Comment_Evaluations");
                 });
 
             modelBuilder.Entity("Bibaket.Domain.Models.Roles.Role", b =>

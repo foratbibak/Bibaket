@@ -31,5 +31,7 @@ namespace Bibaket.Domain.Models.Products
 
         [ForeignKey("UserId")]
         public User? User { get; set; }
+
+        public List<Comment_Evaluation>? Comment_Evaluations { get; set; }
     }
 }
