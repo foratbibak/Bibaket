@@ -37,5 +37,37 @@ namespace Bibaket.Application.Convertor
             PersianDateTime persianDateTime = PersianDateTime.Parse(shamsi);
             return persianDateTime.ToDateTime();
         }
+
+        public static string GetDateNow(this DateTime date)
+        {
+            var pc=new PersianCalendar();
+            var now = date;
+            string[] months =
+            {
+                "فروردین","اردیبهست","خرداد","تیر","مرداد","شهریور"
+                ,"مهر","آبان","آذر","دی","بهمن","اسفند"
+            };
+            int day=pc.GetDayOfMonth(now);
+            int month=pc.GetMonth(now);
+            int year=pc.GetYear(now);
+
+            return $"{day} {months[month - 1]} {year}";
+        }
+
+        public static string GetDateNowWithParameter(DateTime date)
+        {
+            var pc = new PersianCalendar();
+            var now = date;
+            string[] months =
+            {
+                "فروردین","اردیبهست","خرداد","تیر","مرداد","شهریور"
+                ,"مهر","آبان","آذر","دی","بهمن","اسفند"
+            };
+            int day = pc.GetDayOfMonth(now);
+            int month = pc.GetMonth(now);
+            int year = pc.GetYear(now);
+
+            return $"{day} {months[month - 1]} {year}";
+        }
     }
 }

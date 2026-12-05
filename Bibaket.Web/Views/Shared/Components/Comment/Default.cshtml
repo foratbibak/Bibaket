@@ -1,0 +1,50 @@
+﻿@using Bibaket.Application.Convertor
+@using Bibaket.Domain.Models.Products
+@model IEnumerable<ProductComment>
+
+<div class="comments">
+
+    @foreach (var item in Model)
+    {
+        <!-- start of comment -->
+        <div class="comment">
+            <div class="comment-header">
+                <span> @DateConvertor.GetDateNowWithParameter(item.CreatDate)</span>
+                @{
+                    string Name = item.User.UserName;
+                    if (item.User.FirstName != null || item.User.LastName != null)
+                    {
+                        Name = item.User.FirstName + " " + item.User.LastName;
+                    }
+
+                }
+                <span>@Name</span>
+            </div>
+            <div class="comment-body">
+                <h4>@item.Title</h4>
+                <p>
+                    @item.Text
+                </p>
+                @if (item.Comment_Evaluations.Any())
+                {
+                    <ul>
+                        @foreach (var i in item.Comment_Evaluations.OrderBy(n=>n.Weakness))
+                        {
+                            <li class="comment-evaluation @((i.Weakness) ? "negative" : "positive")">@i.Value</li>
+
+                        }
+      
+                    </ul>
+                }
+
+            </div>
+            <div class="comment-footer">
+                <span class="me-2">آیا این دیدگاه برایتان مفید بود؟</span>
+                <button class="comment-like">۷</button>
+                <button class="comment-dislike">۲</button>
+            </div>
+        </div>
+        <!-- end of comment -->
+    }
+
+</div>
