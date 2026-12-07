@@ -4,7 +4,7 @@
 
 <div class="comments">
 
-    @foreach (var item in Model)
+    @foreach (var item in Model.OrderByDescending(o=>o.CreatDate))
     {
         <!-- start of comment -->
         <div class="comment">

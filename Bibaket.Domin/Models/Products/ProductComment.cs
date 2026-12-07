@@ -33,5 +33,6 @@ namespace Bibaket.Domain.Models.Products
         public User? User { get; set; }
 
         public List<Comment_Evaluation>? Comment_Evaluations { get; set; }
+        public List<Comment_Criteria_Rating>? Comment_Criteria_Ratings { get; set; }
     }
 }

@@ -3,6 +3,7 @@ using Bibaket.Application.Services.Interfaces;
 using Bibaket.Domain.Models.Products;
 using Bibaket.Domain.ViewModels.Products;
 using Bibaket.Ifra.Data.Context;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -39,6 +40,7 @@ namespace Bibaket.Web.Controllers
             var encodedSlug = UrlEncoder.Encoded(slug);
             return RedirectPermanent($"/Product/{slug}");
         }
+        [Authorize]
         [Route("AddComment/{id}")]
         public async Task<IActionResult> AddComment(int id)
         {
@@ -53,6 +55,7 @@ namespace Bibaket.Web.Controllers
                 ProductId = product.Id,
             });
         }
+        [Authorize]
         [HttpPost]
         [Route("AddComment/{id}")]
         public async Task<IActionResult> AddComment(CreateCommentViewModel createComment)

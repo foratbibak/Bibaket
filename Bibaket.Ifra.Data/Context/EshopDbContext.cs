@@ -48,6 +48,9 @@ namespace Bibaket.Ifra.Data.Context
 
         public DbSet<ProductComment> ProductComments { get; set; }
         public DbSet<Comment_Evaluation> Comment_Evaluations{ get; set; }
+        public DbSet<Comment_Criteria> Comment_Criterias{ get; set; }
+        public DbSet<Comment_Criteria_Rating> Comment_Criteria_Ratings { get; set; }
+
         #endregion
 
         #region Slider

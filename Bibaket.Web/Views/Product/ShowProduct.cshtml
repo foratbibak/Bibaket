@@ -503,10 +503,13 @@
                                         </div>
                                     </div>
                                     <div class="mb-2">دیدگاه خود را درباره این کالا بیان کنید</div>
-                                    <a asp-action="AddComment" asp-route-id="@Model.Id" class="btn btn-block btn-outline-primary">
-                                        افزودن
-                                        دیدگاه
-                                    </a>
+                                    @if (User.Identity.IsAuthenticated)
+                                    {
+                                        <a asp-action="AddComment" asp-route-id="@Model.Id" class="btn btn-block btn-outline-primary">
+                                            افزودن
+                                            دیدگاه
+                                        </a>
+                                    }
                                 </div>
                                 <!-- end of comments-sidebar -->
                             </div>

@@ -194,6 +194,61 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.ToTable("RolePermissionMappings");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Criteria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Comment_Criterias");
+                });
+
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Criteria_Rating", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CommentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CriteriaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommentId");
+
+                    b.HasIndex("CriteriaId");
+
+                    b.ToTable("Comment_Criteria_Ratings");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Evaluation", b =>
                 {
                     b.Property<int>("Id")
@@ -754,6 +809,25 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Criteria_Rating", b =>
+                {
+                    b.HasOne("Bibaket.Domain.Models.Products.ProductComment", "ProductComment")
+                        .WithMany("Comment_Criteria_Ratings")
+                        .HasForeignKey("CommentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bibaket.Domain.Models.Products.Comment_Criteria", "Comment_Criteria")
+                        .WithMany("Comment_Criteria_Ratings")
+                        .HasForeignKey("CriteriaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Comment_Criteria");
+
+                    b.Navigation("ProductComment");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Evaluation", b =>
                 {
                     b.HasOne("Bibaket.Domain.Models.Products.ProductComment", "ProductComment")
@@ -886,6 +960,11 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.Navigation("RolePermissionMappings");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Criteria", b =>
+                {
+                    b.Navigation("Comment_Criteria_Ratings");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.Product", b =>
                 {
                     b.Navigation("ProductColors");
@@ -901,6 +980,8 @@ namespace Bibaket.Ifra.Data.Migrations
 
             modelBuilder.Entity("Bibaket.Domain.Models.Products.ProductComment", b =>
                 {
+                    b.Navigation("Comment_Criteria_Ratings");
+
                     b.Navigation("Comment_Evaluations");
                 });
 
