@@ -50,6 +50,7 @@ namespace Bibaket.Ifra.Data.Context
         public DbSet<Comment_Evaluation> Comment_Evaluations{ get; set; }
         public DbSet<Comment_Criteria> Comment_Criterias{ get; set; }
         public DbSet<Comment_Criteria_Rating> Comment_Criteria_Ratings { get; set; }
+        public DbSet<CommentVote> CommentVotes { get; set; }
 
         #endregion
 
@@ -69,6 +70,10 @@ namespace Bibaket.Ifra.Data.Context
 
             #endregion
             modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
+            foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
+            {
+                relationship.DeleteBehavior = DeleteBehavior.Restrict;
+            }   
             base.OnModelCreating(modelBuilder);
         }
     }

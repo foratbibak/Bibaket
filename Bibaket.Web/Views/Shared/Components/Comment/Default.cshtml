@@ -38,11 +38,14 @@
                 }
 
             </div>
-            <div class="comment-footer">
-                <span class="me-2">آیا این دیدگاه برایتان مفید بود؟</span>
-                <button class="comment-like">۷</button>
-                <button class="comment-dislike">۲</button>
-            </div>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="comment-footer">
+                    <span class="me-2">آیا این دیدگاه برایتان مفید بود؟</span>
+                    <button class="comment-like">@item.CommentVotes.Count(s => s.Vote)</button>
+                    <button class="comment-dislike">@item.CommentVotes.Count(s => !s.Vote)</button>
+                </div>
+            }
         </div>
         <!-- end of comment -->
     }

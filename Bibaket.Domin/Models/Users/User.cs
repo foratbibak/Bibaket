@@ -31,6 +31,7 @@ namespace Bibaket.Domin.Models.Users
         public ICollection<UserAddress>? Address { get; set; }
         public ICollection<UserInRoles>? UserInRole { get; set; }
         public ICollection<ProductComment>? ProductComments { get; set; }
+        public ICollection<CommentVote>? CommentVotes { get; set; }
         #endregion
     }
 }

@@ -194,6 +194,35 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.ToTable("RolePermissionMappings");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.CommentVote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CommentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Vote")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommentId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("CommentVotes");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Criteria", b =>
                 {
                     b.Property<int>("Id")
@@ -766,7 +795,7 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Ads.AdsZone", "AdsZone")
                         .WithMany("Ads")
                         .HasForeignKey("ZoneId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("AdsZone");
@@ -776,7 +805,8 @@ namespace Bibaket.Ifra.Data.Migrations
                 {
                     b.HasOne("Bibaket.Domain.Models.Categories.Category", "Parent")
                         .WithMany("Categories")
-                        .HasForeignKey("ParentId");
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Parent");
                 });
@@ -785,7 +815,8 @@ namespace Bibaket.Ifra.Data.Migrations
                 {
                     b.HasOne("Bibaket.Domain.Models.Permission.Permission", "Parent")
                         .WithMany()
-                        .HasForeignKey("ParentId");
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Parent");
                 });
@@ -795,13 +826,13 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Permission.Permission", "Permission")
                         .WithMany("RolePermissionMappings")
                         .HasForeignKey("PermissionId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Bibaket.Domain.Models.Roles.Role", "Role")
                         .WithMany("RolePermissionMappings")
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Permission");
@@ -809,18 +840,37 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("Bibaket.Domain.Models.Products.CommentVote", b =>
+                {
+                    b.HasOne("Bibaket.Domain.Models.Products.ProductComment", "ProductComment")
+                        .WithMany("CommentVotes")
+                        .HasForeignKey("CommentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Bibaket.Domin.Models.Users.User", "User")
+                        .WithMany("CommentVotes")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ProductComment");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Bibaket.Domain.Models.Products.Comment_Criteria_Rating", b =>
                 {
                     b.HasOne("Bibaket.Domain.Models.Products.ProductComment", "ProductComment")
                         .WithMany("Comment_Criteria_Ratings")
                         .HasForeignKey("CommentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Bibaket.Domain.Models.Products.Comment_Criteria", "Comment_Criteria")
                         .WithMany("Comment_Criteria_Ratings")
                         .HasForeignKey("CriteriaId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Comment_Criteria");
@@ -833,7 +883,7 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Products.ProductComment", "ProductComment")
                         .WithMany("Comment_Evaluations")
                         .HasForeignKey("CommentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("ProductComment");
@@ -844,7 +894,7 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Categories.Category", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Category");
@@ -855,13 +905,13 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Products.Product", "Product")
                         .WithMany("ProductComments")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Bibaket.Domin.Models.Users.User", "User")
                         .WithMany("ProductComments")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Product");
@@ -874,7 +924,7 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Products.Product", "Product")
                         .WithMany("ProductFeatures")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Product");
@@ -885,7 +935,7 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Products.Product", "Product")
                         .WithMany("ProductGalleries")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Product");
@@ -896,7 +946,7 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Products.Product", "Product")
                         .WithMany("productTags")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Product");
@@ -907,13 +957,13 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Roles.Role", "Role")
                         .WithMany("UserInRole")
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Bibaket.Domin.Models.Users.User", "User")
                         .WithMany("UserInRole")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Role");
@@ -926,7 +976,7 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domin.Models.Users.User", "User")
                         .WithMany("Address")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("User");
@@ -937,7 +987,7 @@ namespace Bibaket.Ifra.Data.Migrations
                     b.HasOne("Bibaket.Domain.Models.Products.Product", "Product")
                         .WithMany("ProductColors")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Product");
@@ -980,6 +1030,8 @@ namespace Bibaket.Ifra.Data.Migrations
 
             modelBuilder.Entity("Bibaket.Domain.Models.Products.ProductComment", b =>
                 {
+                    b.Navigation("CommentVotes");
+
                     b.Navigation("Comment_Criteria_Ratings");
 
                     b.Navigation("Comment_Evaluations");
@@ -995,6 +1047,8 @@ namespace Bibaket.Ifra.Data.Migrations
             modelBuilder.Entity("Bibaket.Domin.Models.Users.User", b =>
                 {
                     b.Navigation("Address");
+
+                    b.Navigation("CommentVotes");
 
                     b.Navigation("ProductComments");
 

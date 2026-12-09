@@ -14,7 +14,7 @@ namespace Bibaket.Web.Controllers
         IProductService _productService;
         private readonly EshopDbContext _context;
 
-        public ProductController(IProductService productService,EshopDbContext context)
+        public ProductController(IProductService productService, EshopDbContext context)
         {
             _productService = productService;
             this._context = context;
@@ -60,7 +60,7 @@ namespace Bibaket.Web.Controllers
         [Route("AddComment/{id}")]
         public async Task<IActionResult> AddComment(CreateCommentViewModel createComment)
         {
-            var data=Request.Body;
+            var data = Request.Body;
             if (!ModelState.IsValid)
             {
                 var product = await _productService.GetProductForProductPage(createComment.ProductId);
@@ -68,14 +68,14 @@ namespace Bibaket.Web.Controllers
                 return View();
             }
             int currentUserId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value.ToString());
-            ProductComment productComment=new ProductComment()
+            ProductComment productComment = new ProductComment()
             {
-                CreatDate=DateTime.Now,
-                IsDelete=false,
-                ProductId=createComment.ProductId,
+                CreatDate = DateTime.Now,
+                IsDelete = false,
+                ProductId = createComment.ProductId,
                 Title = createComment.Title,
                 Text = createComment.Text,
-                UserId= currentUserId
+                UserId = currentUserId
 
 
             };
@@ -90,9 +90,9 @@ namespace Bibaket.Web.Controllers
                 {
                     _context.Comment_Evaluations.Add(new Comment_Evaluation()
                     {
-                        CommentId=productComment.Id,
-                        Value=item,
-                        Weakness=false,
+                        CommentId = productComment.Id,
+                        Value = item,
+                        Weakness = false,
                     });
                 }
             }
@@ -109,8 +109,31 @@ namespace Bibaket.Web.Controllers
                 }
             }
             _context.SaveChanges();
-            return RedirectToAction("ShortLinkRedirect", new {id=createComment.ProductId});
+            return RedirectToAction("ShortLinkRedirect", new { id = createComment.ProductId });
 
+        }
+        [Authorize]
+        public IActionResult VoteComment(int id, bool vote)
+        {
+            int currentUserId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value.ToString());
+            var commentVote = _context.CommentVotes.FirstOrDefault(c => c.CommentId == id && c.UserId == currentUserId);
+            if (commentVote == null)
+            {
+                _context.CommentVotes.Add(new CommentVote()
+                {
+                    CommentId = id,
+                    UserId = currentUserId,
+                    Vote = vote,
+                    CreateDate = DateTime.Now
+                });
+            }
+            else
+            {
+                commentVote.Vote = vote;
+
+            }
+            _context.SaveChanges();
+            return null;
         }
     }
 }
