@@ -1,0 +1,7 @@
+﻿@using Bibaket.Domain.Models.Products
+@model IEnumerable<CommentVote>
+
+
+<span class="me-2">آیا این دیدگاه برایتان مفید بود؟</span>
+<button class="comment-like" onclick="vote(@Model.First().CommentId,true)">@Model.Count(s => s.Vote)</button>
+<button class="comment-dislike" onclick="vote(@Model.First().CommentId,false)">@Model.Count(s => !s.Vote)</button>

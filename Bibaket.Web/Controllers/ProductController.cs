@@ -133,7 +133,9 @@ namespace Bibaket.Web.Controllers
 
             }
             _context.SaveChanges();
-            return null;
+            var data = _context.CommentVotes.Where(c => c.CommentId == id).ToList();
+
+            return PartialView("_AddVoteComment",data);
         }
     }
 }

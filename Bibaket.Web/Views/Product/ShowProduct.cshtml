@@ -1046,3 +1046,13 @@
     <!-- start of quick-view-modal -->
     <!-- end of quick-view-modal -->
 </main>
+
+@section Scripts{
+    <script>
+        function vote(id,vote){
+            $.get("/Product/VoteComment/" + id + "?vote=" + vote, function(res) {
+                $("#comment_vote_" + id).html(res);
+            });
+        }
+    </script>
+}

@@ -40,10 +40,10 @@
             </div>
             @if (User.Identity.IsAuthenticated)
             {
-                <div class="comment-footer">
+                <div class="comment-footer" id="comment_vote_@(item.Id)">
                     <span class="me-2">آیا این دیدگاه برایتان مفید بود؟</span>
-                    <button class="comment-like">@item.CommentVotes.Count(s => s.Vote)</button>
-                    <button class="comment-dislike">@item.CommentVotes.Count(s => !s.Vote)</button>
+                    <button class="comment-like" onclick="vote(@item.Id,true)">@item.CommentVotes.Count(s => s.Vote)</button>
+                    <button class="comment-dislike" onclick="vote(@item.Id,false)">@item.CommentVotes.Count(s => !s.Vote)</button>
                 </div>
             }
         </div>
