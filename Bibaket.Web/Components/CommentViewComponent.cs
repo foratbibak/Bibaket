@@ -14,7 +14,12 @@ namespace Bibaket.Web.Components
         }
         public async Task<IViewComponentResult> InvokeAsync(int productId)
         {
-           var data = _context.ProductComments.Include(u=>u.User).Include(e=>e.Comment_Evaluations).Include(x=>x.CommentVotes).Where(c=>c.ProductId == productId).ToList();
+           var data = _context.ProductComments
+                .Include(u=>u.User)
+                .Include(e=>e.Comment_Evaluations)
+                .Include(x=>x.CommentVotes)
+                .ThenInclude(x=>x.User)
+                .Where(c=>c.ProductId == productId).ToList();
             return View(data);
         }
     }

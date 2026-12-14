@@ -1,5 +1,6 @@
 ﻿@using Bibaket.Application.Convertor
 @using Bibaket.Domain.Models.Products
+@using System.Security.Claims
 @model IEnumerable<ProductComment>
 
 <div class="comments">
@@ -40,10 +41,15 @@
             </div>
             @if (User.Identity.IsAuthenticated)
             {
+                int currentUserId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value.ToString());
+                var usercomment = item.CommentVotes.FirstOrDefault(u => u.UserId == currentUserId);
+
+            
+
                 <div class="comment-footer" id="comment_vote_@(item.Id)">
                     <span class="me-2">آیا این دیدگاه برایتان مفید بود؟</span>
-                    <button class="comment-like" onclick="vote(@item.Id,true)">@item.CommentVotes.Count(s => s.Vote)</button>
-                    <button class="comment-dislike" onclick="vote(@item.Id,false)">@item.CommentVotes.Count(s => !s.Vote)</button>
+                    <button class="comment-like @((usercomment != null && usercomment.Vote) ? "TrueVote" : "")" onclick="vote(@item.Id,true)">@item.CommentVotes.Count(s => s.Vote)</button>
+                    <button class="comment-dislike @((usercomment != null && !usercomment.Vote) ? "FalseVote" : "")" onclick="vote(@item.Id,false)">@item.CommentVotes.Count(s => !s.Vote)</button>
                 </div>
             }
         </div>

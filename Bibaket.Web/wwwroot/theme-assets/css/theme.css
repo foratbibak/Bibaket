@@ -4098,7 +4098,7 @@ body.loaded .product-card .product-thumbnail a::before {
 
 .comments .comment .comment-body ul li.comment-evaluation.negative::before {
   content: "\EE56";
-  background-image: linear-gradient(180deg, #10B981 0%, #06B6D4 100%);}
+  }
 
 .comments .comment .comment-footer {
   display: -webkit-box;

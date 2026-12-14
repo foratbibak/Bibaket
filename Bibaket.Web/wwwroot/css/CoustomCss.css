@@ -1,7 +1,21 @@
-﻿/*Account/ActiveCode-Syle*/
+﻿.TrueVote{
+    color:green !important;
+
+}
+.FalseVote{
+    color:red !important;
+}
+.negative {
+    color: red !important;
+
+   
+}
+
+}
+/*Account/ActiveCode-Syle*/
 /* انیمیشن‌های ملایم */
 .card {
-transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
