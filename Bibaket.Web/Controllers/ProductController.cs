@@ -58,7 +58,8 @@ namespace Bibaket.Web.Controllers
         [Authorize]
         [HttpPost]
         [Route("AddComment/{id}")]
-        public async Task<IActionResult> AddComment(CreateCommentViewModel createComment)
+        public async Task<IActionResult> AddComment(CreateCommentViewModel createComment,
+            int Quality, int Innovation, int EaseOfUse, int Design, int Features, int BuyValue)
         {
             var data = Request.Body;
             if (!ModelState.IsValid)
@@ -108,6 +109,44 @@ namespace Bibaket.Web.Controllers
                     });
                 }
             }
+            #region Save Critrrias
+            _context.Comment_Criteria_Ratings.Add(new Comment_Criteria_Rating()
+            {
+                CommentId = productComment.Id,
+                CriteriaId = 1,
+                Score = Quality,
+            });
+            _context.Comment_Criteria_Ratings.Add(new Comment_Criteria_Rating()
+            {
+                CommentId = productComment.Id,
+                CriteriaId = 2,
+                Score = Innovation,
+            });
+            _context.Comment_Criteria_Ratings.Add(new Comment_Criteria_Rating()
+            {
+                CommentId = productComment.Id,
+                CriteriaId = 3,
+                Score = EaseOfUse,
+            });
+            _context.Comment_Criteria_Ratings.Add(new Comment_Criteria_Rating()
+            {
+                CommentId = productComment.Id,
+                CriteriaId = 4,
+                Score = Design,
+            });
+            _context.Comment_Criteria_Ratings.Add(new Comment_Criteria_Rating()
+            {
+                CommentId = productComment.Id,
+                CriteriaId = 5,
+                Score = Features,
+            });
+            _context.Comment_Criteria_Ratings.Add(new Comment_Criteria_Rating()
+            {
+                CommentId = productComment.Id,
+                CriteriaId = 6,
+                Score = BuyValue,
+            });
+            #endregion
             _context.SaveChanges();
             return RedirectToAction("ShortLinkRedirect", new { id = createComment.ProductId });
 
@@ -136,7 +175,7 @@ namespace Bibaket.Web.Controllers
 
             _context.SaveChanges();
             var data = _context.CommentVotes.Where(c => c.CommentId == id).ToList();
-            return PartialView("_AddVoteComment",data);
+            return PartialView("_AddVoteComment", data);
         }
     }
 }
