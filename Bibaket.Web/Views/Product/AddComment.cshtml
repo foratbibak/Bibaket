@@ -50,73 +50,24 @@
                         <!-- start of comments-product-attributes -->
                         <div class="comments-product-attributes px-3">
                             <div class="row">
-                                <div class="col-lg-6 mb-3">
-                                    <!-- start of product-attribute -->
-                                    <div class="comments-product-attributes-title">کیفیت ساخت</div>
-                                    <input id="Quality" name="Quality" type="text" data-provide="slider"
-                                           data-slider-ticks="[1, 2, 3, 4, 5]"
-                                           data-slider-ticks-labels='["خیلی بد", "بد", "معمولی","خوب","عالی"]'
-                                           data-slider-min="1" data-slider-max="5" data-slider-step="1"
-                                           data-slider-value="3" data-slider-tooltip="hide" />
-                                    <!-- end of product-attribute -->
-                                </div>
-                                <div class="col-lg-6 mb-3">
-                                    <!-- start of product-attribute -->
-                                    <div class="comments-product-attributes-title">
-                                        ارزش خرید به نسبت قیمت
+                                @{
+                                    List<Comment_Criteria> criterias = ViewBag.Criteria as List<Comment_Criteria>;
+                                }
+                                @foreach (var item in criterias)
+                                {
+                                    <div class="col-lg-6 col-6 mb-3">
+                                        <!-- start of product-attribute -->
+                                        <div class="comments-product-attributes-title">@item.Title</div>
+                                        <input id="@item.Code" name="@item.Code" type="text" data-provide="slider"
+                                               data-slider-ticks="[1, 2, 3, 4, 5]"
+                                               data-slider-ticks-labels='["خیلی بد", "بد", "معمولی","خوب","عالی"]'
+                                               data-slider-min="1" data-slider-max="5" data-slider-step="1"
+                                               data-slider-value="3" data-slider-tooltip="hide" />
+                                        <!-- end of product-attribute -->
                                     </div>
-                                    <input id="BuyValue" name="BuyValue" type="text" data-provide="slider"
-                                           data-slider-ticks="[1, 2, 3, 4, 5]"
-                                           data-slider-ticks-labels='["خیلی بد", "بد", "معمولی","خوب","عالی"]'
-                                           data-slider-min="1" data-slider-max="5" data-slider-step="1"
-                                           data-slider-value="3" data-slider-tooltip="hide" />
-                                    <!-- end of product-attribute -->
-                                </div>
+                                }
                             </div>
-                            <div class="row">
-                                <div class="col-lg-6 mb-3">
-                                    <!-- start of product-attribute -->
-                                    <div class="comments-product-attributes-title">نوآوری</div>
-                                    <input id="Innovation" name="Innovation" type="text" data-provide="slider"
-                                           data-slider-ticks="[1, 2, 3, 4, 5]"
-                                           data-slider-ticks-labels='["خیلی بد", "بد", "معمولی","خوب","عالی"]'
-                                           data-slider-min="1" data-slider-max="5" data-slider-step="1"
-                                           data-slider-value="3" data-slider-tooltip="hide" />
-                                    <!-- end of product-attribute -->
-                                </div>
-                                <div class="col-lg-6 mb-3">
-                                    <!-- start of product-attribute -->
-                                    <div class="comments-product-attributes-title">امکانات و قابلیت ها</div>
-                                    <input id="Features" name="Features" type="text" data-provide="slider"
-                                           data-slider-ticks="[1, 2, 3, 4, 5]"
-                                           data-slider-ticks-labels='["خیلی بد", "بد", "معمولی","خوب","عالی"]'
-                                           data-slider-min="1" data-slider-max="5" data-slider-step="1"
-                                           data-slider-value="3" data-slider-tooltip="hide" />
-                                    <!-- end of product-attribute -->
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-lg-6 mb-3">
-                                    <!-- start of product-attribute -->
-                                    <div class="comments-product-attributes-title">سهولت استفاده</div>
-                                    <input id="EaseOfUse" name="EaseOfUse" type="text" data-provide="slider"
-                                           data-slider-ticks="[1, 2, 3, 4, 5]"
-                                           data-slider-ticks-labels='["خیلی بد", "بد", "معمولی","خوب","عالی"]'
-                                           data-slider-min="1" data-slider-max="5" data-slider-step="1"
-                                           data-slider-value="3" data-slider-tooltip="hide" />
-                                    <!-- end of product-attribute -->
-                                </div>
-                                <div class="col-lg-6 mb-3">
-                                    <!-- start of product-attribute -->
-                                    <div class="comments-product-attributes-title">طراحی و ظاهر</div>
-                                    <input id="Design" name="Design" type="text" data-provide="slider"
-                                           data-slider-ticks="[1, 2, 3, 4, 5]"
-                                           data-slider-ticks-labels='["خیلی بد", "بد", "معمولی","خوب","عالی"]'
-                                           data-slider-min="1" data-slider-max="5" data-slider-step="1"
-                                           data-slider-value="3" data-slider-tooltip="hide" />
-                                    <!-- end of product-attribute -->
-                                </div>
-                            </div>
+
                         </div>                        <!-- end of comments-product-attributes -->
                         <!-- end of product-detail -->
                     </div>

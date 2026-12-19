@@ -50,6 +50,11 @@ namespace Bibaket.Web.Controllers
                 return NotFound();
             }
             ViewBag.Product = product;
+            ViewBag.Criteria = _context.Comment_Criterias
+                .Where(c => c.IsActive == true)
+                .OrderBy(c => c.DisplayOrder)
+                .ToList();
+                
             return View(new CreateCommentViewModel()
             {
                 ProductId = product.Id,
@@ -109,6 +114,7 @@ namespace Bibaket.Web.Controllers
                     });
                 }
             }
+
             #region Save Critrrias
             _context.Comment_Criteria_Ratings.Add(new Comment_Criteria_Rating()
             {
@@ -147,6 +153,7 @@ namespace Bibaket.Web.Controllers
                 Score = BuyValue,
             });
             #endregion
+
             _context.SaveChanges();
             return RedirectToAction("ShortLinkRedirect", new { id = createComment.ProductId });
 
